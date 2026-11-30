@@ -106,3 +106,18 @@ class TestVarastosovellus(unittest.TestCase):
     def test_tuntematon_varasto_antaa_virheilmoituksen(self):
         vastaus = self.muuta_saldoa("Olematon", "1", "lisaa")
         self.assertIn("Varastoa Olematon ei ole", self.sisalto(vastaus))
+
+    def test_tuntematon_varasto_ei_voi_ottaa(self):
+        vastaus = self.muuta_saldoa("Olematon", "1", "ota")
+        self.assertIn("Varastoa Olematon ei ole", self.sisalto(vastaus))
+
+    def test_aatelinen_tilavuus_ei_luo_varastoa(self):
+        vastaus = self.luo_varasto("Mehu", "nan")
+        self.assertIn("Tilavuus pitää antaa lukuna.", self.sisalto(vastaus))
+        self.assertIn("Ei varastoja", self.sisalto(vastaus))
+
+    def test_aatelinen_maara_ei_muuta_saldoa(self):
+        self.luo_varasto("Mehu", "100")
+        vastaus = self.muuta_saldoa("Mehu", "inf", "lisaa")
+        self.assertIn("Määrä pitää antaa lukuna.", self.sisalto(vastaus))
+        self.assertIn(">0<", self.sisalto(vastaus))

@@ -4,7 +4,7 @@
   <h1>Varastot</h1>
 
   <h2>Luo varasto</h2>
-  <form method="post" action="/varastot">
+  <form method="post" action="{{ url_for('luo_varasto') }}">
     <label>Nimi <input type="text" name="nimi"></label>
     <label>Tilavuus <input type="text" name="tilavuus"></label>
     <button type="submit">Luo varasto</button>
@@ -26,13 +26,13 @@
           <td>{{ varasto.saldo }}</td>
           <td>{{ varasto.paljonko_mahtuu() }}</td>
           <td>
-            <form method="post" action="/varastot/{{ nimi }}/lisaa">
+            <form method="post" action="{{ url_for('lisaa_tavaraa', nimi=nimi) }}">
               <input type="text" name="maara" size="6">
               <button type="submit">Lisää</button>
             </form>
           </td>
           <td>
-            <form method="post" action="/varastot/{{ nimi }}/ota">
+            <form method="post" action="{{ url_for('ota_tavaraa', nimi=nimi) }}">
               <input type="text" name="maara" size="6">
               <button type="submit">Ota</button>
             </form>

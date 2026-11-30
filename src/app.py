@@ -1,3 +1,6 @@
+import math
+import os
+
 from flask import Flask, flash, redirect, render_template, request, url_for
 
 from varastot import Varastot
@@ -6,9 +9,12 @@ from varastot import Varastot
 def _luku(kentta):
     """Palauttaa lomakekentän arvon lukuna tai None, jos se ei ole luku."""
     try:
-        return float(request.form.get(kentta, ""))
+        arvo = float(request.form.get(kentta, ""))
     except (TypeError, ValueError):
         return None
+    if not math.isfinite(arvo):
+        return None
+    return arvo
 
 
 def _luonnin_virhe(nimi, tilavuus):
@@ -89,7 +95,7 @@ def _rekisteroi_saldot(app):
 
 def create_app():
     app = Flask(__name__)
-    app.secret_key = "ohtuvarasto"
+    app.secret_key = os.environ.get("SECRET_KEY", "ohtuvarasto-kehitys")
     app.varastot = Varastot()
     _rekisteroi_etusivu(app)
     _rekisteroi_luonti(app)
