@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="utf-8">
+    <title>Ohtuvarasto</title>
+  </head>
+  <body>
+    {% with viestit = get_flashed_messages() %}
+      {% if viestit %}
+        <ul class="viestit">
+          {% for viesti in viestit %}
+            <li>{{ viesti }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </body>
+</html>
