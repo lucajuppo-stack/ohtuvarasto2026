@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Varastot</h1>
+
+  <h2>Luo varasto</h2>
+  <form method="post" action="{{ url_for('luo_varasto') }}">
+    <label>Nimi <input type="text" name="nimi"></label>
+    <label>Tilavuus <input type="text" name="tilavuus"></label>
+    <button type="submit">Luo varasto</button>
+  </form>
+
+  <h2>Varastojen saldot</h2>
+  {% if varastot %}
+    <table>
+      <tr>
+        <th>Nimi</th>
+        <th>Saldo</th>
+        <th>Tilaa jäljellä</th>
+        <th>Lisää</th>
+        <th>Ota</th>
+      </tr>
+      {% for nimi, varasto in varastot %}
+        <tr>
+          <td>{{ nimi }}</td>
+          <td>{{ varasto.saldo }}</td>
+          <td>{{ varasto.paljonko_mahtuu() }}</td>
+          <td>
+            <form method="post" action="{{ url_for('lisaa_tavaraa', nimi=nimi) }}">
+              <input type="text" name="maara" size="6">
+              <button type="submit">Lisää</button>
+            </form>
+          </td>
+          <td>
+            <form method="post" action="{{ url_for('ota_tavaraa', nimi=nimi) }}">
+              <input type="text" name="maara" size="6">
+              <button type="submit">Ota</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>Ei varastoja</p>
+  {% endif %}
+{% endblock %}
